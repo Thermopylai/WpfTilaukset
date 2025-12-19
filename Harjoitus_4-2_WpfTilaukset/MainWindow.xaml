@@ -1,0 +1,643 @@
+﻿<Window x:Class="Harjoitus_4_2_WpfTilaukset.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Harjoitus_4_2_WpfTilaukset"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        SizeToContent="WidthAndHeight">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0 0 0 5"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0 0 0 15"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0 0 0 15"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0 0 0 15"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        </Style>
+    </Window.Resources>
+    <TabControl>
+        <TabItem Header="Asiakkaat">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="10">
+                    <Label Content="Nimi"/>
+                    <TextBox x:Name="NimiTextBox" 
+                             Width="200"/>
+                    <Label Content="Osoite"/>
+                    <TextBox x:Name="OsoiteTextBox" 
+                             Width="200"/>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <Label Content="Postinro."/>
+                            <TextBox x:Name="PostinumeroTextBox" 
+                                     Width="70"
+                                     PreviewKeyDown="PostinumeroTextBox_PreviewKeyDown"/>
+                        </StackPanel>
+                        <StackPanel Margin="5 0 0 0">
+                            <Label Content="Postitoimipaikka"/>
+                            <TextBox x:Name="PostitoimipaikkaTextBox" 
+                                     Width="125"
+                                     IsReadOnly="True"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <Label Content="Vastuumyyjä"/>
+                            <ComboBox x:Name="VastuumyyjaComboBox" 
+                                      Width="80"/>
+                        </StackPanel>
+                        <StackPanel Margin="5 0 0 0">
+                            <Label Content="Luottoraja"/>
+                            <TextBox x:Name="LuottorajaTextBox" 
+                                     Width="115"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Label Content="Web-sivut"/>
+                    <TextBox x:Name="WebsivutTextBox" 
+                             Width="200"/>
+                    <Button Content="Tallenna asiakas"
+                            x:Name="TallennaAsiakas_Button"
+                            Width="150" 
+                            Click="TallennaAsiakasButton_Click"/>
+                    <Button Content="Hae postitoimipaikka"
+                            Width="150" 
+                            Click="HaePostitoimipaikkaButton_Click"/>
+                    <Button Content="Tyhjennä kentät"
+                            Width="150"
+                            Margin="0 0 0 0"
+                            Click="TyhjennaAsiakkaanKentat_Button_Click"/>
+                </StackPanel>
+                <DataGrid x:Name="AsiakkaatDataGrid" 
+                          Grid.Column="1"
+                          Margin="0 10 10 10"
+                          Height="460"
+                          SelectedCellsChanged="AsiakkaatDataGrid_SelectedCellsChanged"
+                          SelectionUnit="Cell">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="0">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\edit.png" 
+                                           ToolTip="Edit" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="1">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\delete.png" 
+                                           ToolTip="Delete" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>  
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Asiakasnro"
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding AsiakasID}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Nimi"
+                                            Width="130"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Nimi}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Osoite"
+                                            Width="200"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Osoite}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Postinro."
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Postinumero}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Postitoimipaikka"
+                                            Width="130"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Postitoimipaikka}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Vastuumyyjä"
+                                            Width="130"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Vastuumyyja}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Luottoraja"
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Luottoraja}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Web-sivut"
+                                            Width="150"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Websivut}"
+                                            IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Henkilöt">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <Label Content="Etunimi"/>
+                        <TextBox x:Name="EtunimiTextBox" 
+                                 Width="80"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Sukunimi"/>
+                        <TextBox x:Name="SukunimiTextBox" 
+                                 Width="100"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Osoite"/>
+                        <TextBox x:Name="HenkiloOsoiteTextBox" 
+                                 Width="180"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Postinumero"/>
+                        <TextBox x:Name="HenkiloPostinumeroTextBox" 
+                                 Width="80"
+                                 PreviewKeyDown="HenkiloPostinumeroTextBox_PreviewKeyDown"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Postitoimipaikka"/>
+                        <TextBox x:Name="HenkiloPostitoimipaikkaTextBox" 
+                                 Width="100"
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Sähköposti"/>
+                        <TextBox x:Name="SahkopostiTextBox" 
+                                 Width="120"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Esimies"/>
+                        <TextBox x:Name="EsimiesTextBox" 
+                                 Width="50"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Lisää henkilö"
+                            Width="120"
+                            Click="LisaaHenkilo_Button_Click"
+                            Margin="0 0 0 15"
+                            x:Name="LisaaHenkilo_Button"/>
+                    <Button Content="Hae postitoimipaikka"
+                            Width="150"
+                            Click="HaeHenkilonPostitoimipaikka_Button_Click"
+                            Margin="10 0 0 15"/>
+                    <Button Content="Tyhjennä kentät"
+                            Width="120"
+                            Click="TyhjennaHenkilonKentat_Button_Click"
+                            Margin="10 0 0 15"/>
+                </StackPanel>
+                <DataGrid x:Name="HenkilotDataGrid" 
+                          Margin="0"
+                          Height="300"
+                          SelectedCellsChanged="HenkilotDataGrid_SelectedCellsChanged"
+                          SelectionUnit="Cell">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="0">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\edit.png" 
+                                           ToolTip="Edit" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="1">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\delete.png" 
+                                           ToolTip="Delete" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Henk.nro."
+                                            Width="60"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Henkilo_id}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Etunimi"
+                                            Width="80"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Etunimi}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Sukunimi"
+                                            Width="100"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Sukunimi}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Osoite"
+                                            Width="180"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Osoite}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Postinro."
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Postinumero}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Postitoimipaikka"
+                                            Width="100"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Postitoimipaikka}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Sähköposti"
+                                            Width="150"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Sahkoposti}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Esimies"
+                                            Width="50"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Esimies}"
+                                            IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="Postitoimipaikat">
+            <StackPanel Margin="10">
+                <Button Content="Tuo postitoimipaikat" 
+                        Click="OpenFileButton_Click" 
+                        Width="130"/>
+                <DataGrid x:Name="PostitoimipaikatDataGrid" 
+                          Margin="0"
+                          Height="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Postinumero"
+                                            Width="80"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Postinumero}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Postitoimipaikka"
+                                            Width="200"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Postitoimipaikka}"
+                                            IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="Tilaukset">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <Label Content="Tilausnro. (autom.)"/>
+                        <TextBox x:Name="TilausnumeroTextBox" 
+                                 Width="100"
+                                 IsReadOnly="True"/>
+                        <Label Content="Asiakas"/>
+                        <ComboBox x:Name="AsiakasComboBox" 
+                                  Width="100"
+                                  SelectionChanged="AsiakasComboBox_SelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Toim.aika (autom.)"/>
+                        <TextBox x:Name="ToimAikaTextBox" 
+                                 Width="100"
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Tilaus"/>
+                        <ComboBox x:Name="TilausComboBox" 
+                                 Width="100"
+                                 SelectionChanged="TilausComboBox_SelectionChanged"/>
+                        <Button Content="Poista tilaus"
+                                Width="100"
+                                Click="PoistaTilaus_Button_Click"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Laskun tila"/>
+                        <TextBox x:Name="MaksettuTextBox"
+                                 Width="70"
+                                 IsReadOnly="True"/>
+                        <Button Content="Muuta"
+                                Width="70"
+                                Click="MuutaLaskunTila_ButtonClick"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Loppusumma"/>
+                        <TextBox x:Name="LoppusummaTextBox"
+                                 Width="90"
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                </StackPanel>
+                <Label Content="Asiakkaan numero"/>
+                <TextBox x:Name="AsiakkaanNumeroTextBox" 
+                         Width="100"
+                         IsReadOnly="True"/>
+                <Label Content="Toimitusosoite ja postinumero"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="ToimitusosoiteTextBox" 
+                             Width="250"
+                             VerticalAlignment="Top"
+                             Margin="0 0 0 0"
+                             IsReadOnly="True"/>
+                    <StackPanel Margin="5 0 0 0">
+                        <TextBox x:Name="ToimituspostinumeroTextBox" 
+                                 Width="100"
+                                 Margin="0 0 0 5"
+                                 IsReadOnly="True"/>
+                        <TextBox x:Name="ToimituspostitoimipaikkaTextBox" 
+                                 Width="100"   
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Margin="0 0 0 30">
+                    <StackPanel>
+                        <Label Content="Tilauspvm."/>
+                        <DatePicker x:Name="TilauspvmDatePicker"/>
+                    </StackPanel>
+                    <StackPanel Margin="30 0 0 0">
+                        <Label Content="Toimituspvm."/>
+                        <DatePicker x:Name="ToimituspvmDatePicker"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Luo tilaus"
+                            Width="100"
+                            Margin="0 0 0 0"
+                            Click="LuoTilaus_Button_Click"/>
+                    <Button Content="Tyhjennä kentät"
+                            Width="100"
+                            Margin="10 0 0 0"
+                            Click="TyhjennaTilauksenKentat_Button_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="Tilausrivit">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel>
+                        <Label Content="Tilausnro."/>
+                        <ComboBox x:Name="TilausnroComboBox" 
+                                  Width="70"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Tuote"/>
+                        <ComboBox x:Name="TuoteComboBox" 
+                                  Width="100"
+                                  SelectionChanged="TuoteComboBox_SelectionChanged"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Tuotenro."/>
+                        <TextBox x:Name="TuotenroTextBox" 
+                                 Width="70"
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Määrä"/>
+                        <TextBox x:Name="MaaraTextBox" 
+                                 Width="70"
+                                 PreviewKeyDown="MaaraTextBox_PreviewKeyDown"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Hinta"/>
+                        <TextBox x:Name="HintaTextBox" 
+                                 Width="70"
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Margin="5 0 0 0">
+                        <Label Content="Summa"/>
+                        <TextBox x:Name="SummaTextBox" 
+                                 Width="70"
+                                 IsReadOnly="True"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Lisää tilausrivi"
+                            Width="120"
+                            Click="LisaaTilausrivi_Button_Click"
+                            Margin="0 0 0 15"
+                            x:Name="LisaaTilausrivi_Button"/>
+                    <Button Content="Tyhjennä kentät"
+                            Width="120"
+                            Click="TyhjennaTilausrivinKentat_Button_Click"
+                            Margin="10 0 0 15"/>
+                </StackPanel>
+                <DataGrid x:Name="TilausrivitDataGrid" 
+                          Margin="0"
+                          Height="300"
+                          SelectedCellsChanged="TilausrivitDataGrid_SelectedCellsChanged"
+                          SelectionUnit="Cell">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="0">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\edit.png" 
+                                           ToolTip="Edit" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="1">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\delete.png" 
+                                           ToolTip="Delete" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Tilausnro."
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding TilausID}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Til.rivinro."
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding TilausriviID}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Tuote"
+                                            Width="100"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Nimi}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Määrä"
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Maara}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Hinta"
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Ahinta}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Summa"
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Summa}"
+                                            IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </TabItem>
+        <TabItem Header="Tuotteet">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="10">
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel>
+                            <Label Content="Tuote"/>
+                            <TextBox x:Name="TuotenimiTextBox"
+                                     Width="100"/>
+                        </StackPanel>
+                        <StackPanel Margin="5 0 0 0">
+                            <Label Content="Hinta"/>
+                            <TextBox x:Name="TuotehintaTextBox"
+                                     Width="100"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Content="Tallenna tuote"
+                            Width="120"
+                            Click="TallennaTuote_Button_Click"
+                            x:Name="TallennaTuote_Button"/>
+                    <Button Content="Tyhjennä kentät"
+                            Width="120"
+                            Click="TyhjennaTuotteenKentat"/>
+                </StackPanel>
+                <DataGrid x:Name="TuotteetDataGrid" 
+                          Grid.Column="1"
+                          Margin="0 10 10 10"
+                          Height="350"
+                          SelectedCellsChanged="TuotteetDataGrid_SelectedCellsChanged"
+                          SelectionUnit="Cell">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="0">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\edit.png" 
+                                           ToolTip="Edit" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header=""
+                                                Width="40"
+                                                IsReadOnly="True"
+                                                DisplayIndex="1">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source=".\Resources\delete.png" 
+                                           ToolTip="Delete" 
+                                           Width="20" 
+                                           Height="20"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Tuotenro."
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding TuoteID}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Tuotenimi"
+                                            Width="100"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Nimi}"
+                                            IsReadOnly="True"/>
+                        <DataGridTextColumn Header="Hinta"
+                                            Width="70"
+                                            CanUserResize="False"
+                                            CanUserReorder="False"
+                                            Binding="{Binding Ahinta}"
+                                            IsReadOnly="False"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

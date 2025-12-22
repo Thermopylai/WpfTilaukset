@@ -536,7 +536,7 @@ namespace Harjoitus_4_2_WpfTilaukset
 
         private void DeleteOrderFromDatabase()
         {
-            if (TilausComboBox.SelectedValue == null)
+            if (TilausComboBox.SelectedValue is null)
             {
                 MessageBox.Show("Valitse poistettava tilaus!");
                 return;
@@ -595,7 +595,7 @@ namespace Harjoitus_4_2_WpfTilaukset
                             string.IsNullOrWhiteSpace(PostinumeroTextBox.Text) ||
                             string.IsNullOrWhiteSpace(LuottorajaTextBox.Text) ||
                             string.IsNullOrWhiteSpace(WebsivutTextBox.Text) ||
-                            VastuumyyjaComboBox.SelectedValue == null)
+                            VastuumyyjaComboBox.SelectedValue is null)
                         {
                             throw new Exception("Kaikki kentät on täytettävä.");
                         }
@@ -742,9 +742,9 @@ namespace Harjoitus_4_2_WpfTilaukset
         {
             try
             {
-                if (AsiakasComboBox.SelectedValue == null ||
-                    TilauspvmDatePicker.SelectedDate == null ||
-                    ToimituspvmDatePicker.SelectedDate == null)
+                if (AsiakasComboBox.SelectedValue is null ||
+                    TilauspvmDatePicker.SelectedDate is null ||
+                    ToimituspvmDatePicker.SelectedDate is null)
                 {
                     throw new Exception("Kaikki kentät on täytettävä.");
                 }
@@ -808,8 +808,8 @@ namespace Harjoitus_4_2_WpfTilaukset
             {
                 try
                 {
-                    if (TilausnroComboBox.SelectedValue == null ||
-                        TuoteComboBox.SelectedValue == null ||
+                    if (TilausnroComboBox.SelectedValue is null ||
+                        TuoteComboBox.SelectedValue is null ||
                         string.IsNullOrWhiteSpace(TuotenroTextBox.Text) ||
                         string.IsNullOrWhiteSpace(HintaTextBox.Text) ||
                         string.IsNullOrWhiteSpace(MaaraTextBox.Text))
@@ -820,7 +820,11 @@ namespace Harjoitus_4_2_WpfTilaukset
                     TuoteID = (int)TuoteComboBox.SelectedValue;
                     var order = dbContext.Tilaukset
                         .FirstOrDefault(o => o.TilausID == TilausID);
-                    AsiakasID = (int)order.AsiakasID;
+                    AsiakasID = (int?)order.AsiakasID;
+                    if(AsiakasID is null) 
+                    {
+                        throw new Exception("Asiakas on poistettu, ei voi lisätä uutta tilausriviä.");
+                    }
                     var currentCustomer = dbContext.Asiakkaat
                         .FirstOrDefault(c => c.AsiakasID == AsiakasID);
                     var product = dbContext.Tuotteet
@@ -842,7 +846,7 @@ namespace Harjoitus_4_2_WpfTilaukset
                             totalInvoices += unpaid.Loppusumma;
                         }
                     }
-                    if (totalInvoices + sum >= currentCustomer.Luottoraja)
+                    if (totalInvoices + sum > currentCustomer.Luottoraja)
                     {
                         throw new Exception("Maksamattomien laskujen määrä on suurempi tai yhtäsuuri kuin asiakkaan luottoraja!");
                     }
@@ -880,7 +884,11 @@ namespace Harjoitus_4_2_WpfTilaukset
                     TuoteID = (int)TuoteComboBox.SelectedValue;
                     var order = dbContext.Tilaukset
                         .FirstOrDefault(o => o.TilausID == TilausID);
-                    AsiakasID = (int)order.AsiakasID;
+                    AsiakasID = (int?)order.AsiakasID;
+                    if(AsiakasID is null) 
+                    {
+                        throw new Exception("Asiakas on poistettu, ei voi muokata tilausriviä.");
+                    }
                     var currentCustomer = dbContext.Asiakkaat
                         .FirstOrDefault(c => c.AsiakasID == AsiakasID);
                     var product = dbContext.Tuotteet
@@ -904,7 +912,7 @@ namespace Harjoitus_4_2_WpfTilaukset
                             totalInvoices += unpaid.Loppusumma;
                         }
                     }
-                    if (totalInvoices - orderLineFromDatabase.Summa + sum >= currentCustomer.Luottoraja)
+                    if (totalInvoices - orderLineFromDatabase.Summa + sum > currentCustomer.Luottoraja)
                     {
                         throw new Exception("Maksamattomien laskujen määrä on suurempi tai yhtäsuuri kuin asiakkaan luottoraja!");
                     }
@@ -1103,7 +1111,7 @@ namespace Harjoitus_4_2_WpfTilaukset
         {
             try
             {
-                if (TilausComboBox.SelectedValue == null)
+                if (TilausComboBox.SelectedValue is null)
                     return;
                 TilausID = (int)TilausComboBox.SelectedValue;
                 var tilaus = dbContext.Tilaukset
@@ -1136,7 +1144,7 @@ namespace Harjoitus_4_2_WpfTilaukset
         {
             try 
             {
-                if(TuoteComboBox.SelectedValue == null)
+                if(TuoteComboBox.SelectedValue is null)
                     return;
                 TuoteID = (int)TuoteComboBox.SelectedValue;
                 var tuote = dbContext.Tuotteet
